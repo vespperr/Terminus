@@ -1,0 +1,33 @@
+name: Build Terminus
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Unsigned App
+        run: |
+          xcodebuild \
+            -project Terminus.xcodeproj \
+            -scheme Terminus \
+            -configuration Release \
+            -sdk iphoneos \
+            ARCHS=arm64e \
+            CODE_SIGNING_ALLOWED=NO \
+            CONFIGURATION_BUILD_DIR=build
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -r build/*.app Payload/
+          zip -r Terminus.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Terminus-IPA
+          path: Terminus.ipa
