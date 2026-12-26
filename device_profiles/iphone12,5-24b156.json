@@ -1,0 +1,57 @@
+{
+  "addresses": {
+    "bulk_read_ack_control_base": "0xfffffff00ace0118",
+    "bulk_read_ack_data_base": "0xfffffff00ad6d7f0",
+    "bulk_read_control_base": "0xfffffff00ace01e0",
+    "bulk_read_data_base": "0xfffffff00ad6d8ec",
+    "host_vm_info64_control_base": "0xfffffff00ace00f0",
+    "host_vm_info64_data_base": "0xfffffff00ad6d650",
+    "host_vm_info64_size": "0x1a0",
+    "image_size": "0x3ff8000",
+    "static_kernel_base": "0xfffffff00700c000",
+    "text_exec_base": "0xfffffff00a1b4000",
+    "text_exec_probe_size": "0x100000",
+    "trace_ring_base": "0xfffffff00afc3510",
+    "trace_ring_counter": "0xfffffff00afdb510"
+  },
+  "ane_interface": "com.apple.driver.AppleH11ANEInterface",
+  "build": "24B156",
+  "evidence": {
+    "graphics_data_base": "0xfffffff00afbeae8",
+    "graphics_data_size": "0x1ca48",
+    "h11_client_resource_builder": "0xfffffff00893e354",
+    "h11_request_dispatcher": "0xfffffff0089701c8",
+    "h11_request_validator": "0xfffffff00896fec8",
+    "host_stats_signature": "0xfffffff00a1fe908",
+    "host_stats_variant": "umull",
+    "hwx_cpu_subtype": 3,
+    "kernel_bss_end": "0xfffffff00adacdb8",
+    "kernel_data_segment_end": "0xfffffff00adb0000",
+    "read_context_planes": [
+      251,
+      252
+    ],
+    "read_sink_planes": [
+      235,
+      236
+    ],
+    "scratch_base": "0xfffffff00adad000",
+    "scratch_derivation": "final page-aligned 0x3000 bytes of the kernel __DATA linker padding; __bss ends 0xfffffff00adacdb8 and the writable segment ends 0xfffffff00adb0000",
+    "trace_counter_offset": "0x1ca28",
+    "trace_ring_offset": "0x4a28",
+    "write_sink_planes": [
+      91,
+      92
+    ]
+  },
+  "kernel_sha256": "4781742a8fa192271f1a9b76a478b7aa4ceb1e1afc33732db143618110c85be1",
+  "machine": "iPhone12,5",
+  "notes": [
+    "iPhone 11 Pro Max (d431ap). The iPhone12,3 and iPhone12,5 27.2.1 24B156 restore IPSWs share the same kernelcache.release.iphone12 member, so every address below is copied from the runtime-validated iPhone12,3 profile and has not been re-derived independently.",
+    "Bulk read/ack slots are inherited from iPhone12,3 and were not exercised on this device."
+  ],
+  "runtime_validated": false,
+  "schema": 1,
+  "status": "candidate",
+  "templates_validated": false
+}
